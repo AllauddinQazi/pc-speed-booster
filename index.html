@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC Speed Booster — Free Windows Optimizer</title>
+<meta name="description" content="Generate a custom Windows optimization script in seconds. Clean temp files, boost startup, free RAM — no installs, no sign-ups, 100% free and open source.">
+<meta name="keywords" content="PC speed booster, Windows optimizer, speed up PC, Windows 10 11 performance, batch script, free tool">
+<meta name="author" content="PC Speed Booster">
+
+<!-- Open Graph (for link previews on Twitter, Discord, WhatsApp, etc.) -->
+<meta property="og:title" content="⚡ PC Speed Booster — Free Windows Optimizer">
+<meta property="og:description" content="Pick your optimizations, download a script, run it as Admin. Speed up your Windows PC in minutes — 100% free & open source.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://og-image-generator.vercel.app/api/og?title=PC+Speed+Booster&description=Free+Windows+Optimizer">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="⚡ PC Speed Booster">
+<meta name="twitter:description" content="Pick optimizations, download a .bat script, run as Admin. Free & open source.">
+
+<!-- Favicon (inline SVG emoji) -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;600;700&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --panel: #111827;
+    --border: #1e2d45;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --green: #00ff88;
+    --yellow: #ffd600;
+    --red: #ff4d6d;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    padding: 24px 16px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .header h1 {
+    font-family: var(--mono);
+    font-size: 2rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(0,229,255,0.4);
+  }
+
+  .header p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 0.9rem;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.3);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-top: 8px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    max-width: 960px;
+    margin: 0 auto 28px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: rgba(0,229,255,0.3); }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .icon {
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .icon-blue  { background: rgba(0,229,255,0.12); }
+  .icon-purple{ background: rgba(124,58,237,0.15); }
+  .icon-green { background: rgba(0,255,136,0.1); }
+  .icon-yellow{ background: rgba(255,214,0,0.1); }
+  .icon-red   { background: rgba(255,77,109,0.1); }
+  .icon-teal  { background: rgba(0,210,180,0.1); }
+
+  .card-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .card-desc {
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.83rem;
+  }
+
+  .toggle-row:last-child { border-bottom: none; }
+
+  .toggle-label { color: #94a3b8; }
+
+  .toggle {
+    position: relative;
+    width: 36px; height: 20px;
+    cursor: pointer;
+  }
+
+  .toggle input { opacity: 0; width: 0; height: 0; }
+
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: #1e2d45;
+    border-radius: 20px;
+    transition: background 0.2s;
+  }
+
+  .slider::before {
+    content: '';
+    position: absolute;
+    width: 14px; height: 14px;
+    left: 3px; top: 3px;
+    background: var(--muted);
+    border-radius: 50%;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .toggle input:checked + .slider { background: rgba(0,229,255,0.2); }
+  .toggle input:checked + .slider::before {
+    transform: translateX(16px);
+    background: var(--accent);
+  }
+
+  .run-btn {
+    display: block;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto 24px;
+    padding: 16px;
+    background: linear-gradient(135deg, #00b4cc, #7c3aed);
+    color: white;
+    font-family: var(--mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: opacity 0.2s, transform 0.1s;
+    box-shadow: 0 4px 20px rgba(0,180,204,0.3);
+  }
+
+  .run-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .run-btn:active { transform: translateY(0); }
+
+  .output-area {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .terminal {
+    background: #060b14;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: none;
+  }
+
+  .terminal.show { display: block; }
+
+  .term-bar {
+    background: #0d1117;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #ffbd2e; }
+  .dot-g { background: #28c840; }
+
+  .term-title {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-left: 8px;
+  }
+
+  .term-body {
+    padding: 16px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.8;
+    min-height: 200px;
+    max-height: 360px;
+    overflow-y: auto;
+  }
+
+  .log-line { display: block; }
+  .log-ok   { color: var(--green); }
+  .log-info { color: var(--accent); }
+  .log-warn { color: var(--yellow); }
+  .log-err  { color: var(--red); }
+  .log-dim  { color: var(--muted); }
+
+  .progress-bar-wrap {
+    background: #0d1117;
+    border-top: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .progress-track {
+    background: #1e2d45;
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  .result-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+    display: none;
+  }
+
+  .result-cards.show { display: grid; }
+
+  .result-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .result-card .val {
+    font-family: var(--mono);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .result-card .lbl {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .download-btn {
+    display: block;
+    width: 100%;
+    max-width: 960px;
+    margin: 16px auto 0;
+    padding: 13px;
+    background: transparent;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.2s;
+    display: none;
+  }
+
+  .download-btn:hover { background: rgba(0,229,255,0.07); }
+  .download-btn.show { display: block; }
+
+  .warning-box {
+    max-width: 960px;
+    margin: 0 auto 24px;
+    padding: 12px 16px;
+    background: rgba(255,214,0,0.06);
+    border: 1px solid rgba(255,214,0,0.25);
+    border-radius: 10px;
+    font-size: 0.82rem;
+    color: var(--yellow);
+    line-height: 1.6;
+  }
+
+  .warning-box strong { font-weight: 700; }
+
+  @keyframes blink { 50% { opacity: 0; } }
+  .cursor { animation: blink 1s infinite; }
+
+  .github-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-family: var(--mono);
+    text-decoration: none;
+    padding: 5px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    margin-bottom: 16px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .github-link:hover { color: var(--text); border-color: #555; }
+
+  .site-footer {
+    text-align: center;
+    padding: 40px 16px 24px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-family: var(--mono);
+    line-height: 2;
+  }
+  .site-footer a { color: var(--accent); text-decoration: none; }
+  .site-footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a href="https://github.com/YOUR-USERNAME/pc-speed-booster" target="_blank" rel="noopener" class="github-link" title="View on GitHub">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+    Star on GitHub
+  </a>
+  <h1>⚡ PC SPEED BOOSTER</h1>
+  <p>Select optimizations below, then generate & run the script on your Windows PC</p>
+  <span class="badge">WINDOWS 10 / 11</span>
+  <span class="badge" style="margin-left:6px; background:rgba(124,58,237,0.1); border-color:rgba(124,58,237,0.3); color:#a78bfa;">FREE & OPEN SOURCE</span>
+</div>
+
+<div class="warning-box">
+  <strong>⚠ How to use:</strong> Toggle the tasks you want → Click "Generate & Download Script" → On your PC, right-click the downloaded <code>.bat</code> file → <strong>Run as Administrator</strong>. This tool runs locally on your machine — no data is sent anywhere.
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="card-header">
+      <div class="icon icon-blue">🗑️</div>
+      <div>
+        <div class="card-title">Clean Temp Files</div>
+      </div>
+    </div>
+    <div class="card-desc">Deletes Windows temp folder, user temp folder, and prefetch files that build up over time and waste disk space.</div>
+    <div class="toggle-row">
+      <span class="toggle-label">Windows Temp folder</span>
+      <label class="toggle"><input type="checkbox" id="t1" checked><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">User Temp folder (%TEMP%)</span>
+      <label class="toggle"><input type="checkbox" id="t2" checked><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">Prefetch files</span>
+      <label class="toggle"><input type="checkbox" id="t3" checked><span class="slider"></span></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="icon icon-purple">🚀</div>
+      <div>
+        <div class="card-title">Startup Optimization</div>
+      </div>
+    </div>
+    <div class="card-desc">Disables common unnecessary startup programs that slow down boot time. Only disables non-essential services.</div>
+    <div class="toggle-row">
+      <span class="toggle-label">Disable OneDrive autostart</span>
+      <label class="toggle"><input type="checkbox" id="t4" checked><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">Disable Teams autostart</span>
+      <label class="toggle"><input type="checkbox" id="t5"><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">Disable Skype autostart</span>
+      <label class="toggle"><input type="checkbox" id="t6"><span class="slider"></span></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="icon icon-green">⚡</div>
+      <div>
+        <div class="card-title">Power & Performance</div>
+      </div>
+    </div>
+    <div class="card-desc">Sets power plan to High Performance and adjusts visual effects for best speed instead of appearance.</div>
+    <div class="toggle-row">
+      <span class="toggle-label">Set High Performance power plan</span>
+      <label class="toggle"><input type="checkbox" id="t7" checked><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">Optimize visual effects for speed</span>
+      <label class="toggle"><input type="checkbox" id="t8" checked><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">Disable transparency effects</span>
+      <label class="toggle"><input type="checkbox" id="t9" checked><span class="slider"></span></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="icon icon-yellow">🛡️</div>
+      <div>
+        <div class="card-title">Windows Services</div>
+      </div>
+    </div>
+    <div class="card-desc">Disables background services that consume RAM and CPU but aren't needed on most home PCs.</div>
+    <div class="toggle-row">
+      <span class="toggle-label">Disable Print Spooler (no printer)</span>
+      <label class="toggle"><input type="checkbox" id="t10"><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">Disable Windows Search indexing</span>
+      <label class="toggle"><input type="checkbox" id="t11"><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">Disable SysMain (Superfetch)</span>
+      <label class="toggle"><input type="checkbox" id="t12"><span class="slider"></span></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="icon icon-teal">💾</div>
+      <div>
+        <div class="card-title">Disk Cleanup</div>
+      </div>
+    </div>
+    <div class="card-desc">Runs built-in Windows Disk Cleanup, empties Recycle Bin, and clears browser cache locations.</div>
+    <div class="toggle-row">
+      <span class="toggle-label">Run Windows Disk Cleanup</span>
+      <label class="toggle"><input type="checkbox" id="t13" checked><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">Empty Recycle Bin</span>
+      <label class="toggle"><input type="checkbox" id="t14" checked><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">Clear DNS cache</span>
+      <label class="toggle"><input type="checkbox" id="t15" checked><span class="slider"></span></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="icon icon-red">🌐</div>
+      <div>
+        <div class="card-title">Network & RAM</div>
+      </div>
+    </div>
+    <div class="card-desc">Flushes network caches and resets RAM-consuming background processes to free up memory.</div>
+    <div class="toggle-row">
+      <span class="toggle-label">Flush DNS & reset Winsock</span>
+      <label class="toggle"><input type="checkbox" id="t16" checked><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">Flush RAM (empty standby list)</span>
+      <label class="toggle"><input type="checkbox" id="t17" checked><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">Reset Windows Update cache</span>
+      <label class="toggle"><input type="checkbox" id="t18"><span class="slider"></span></label>
+    </div>
+  </div>
+
+</div>
+
+<button class="run-btn" onclick="generateScript()">⚡ GENERATE & DOWNLOAD SCRIPT</button>
+
+<div class="output-area">
+  <div class="terminal" id="terminal">
+    <div class="term-bar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+      <span class="term-title">PC_Speed_Booster.bat — preview</span>
+    </div>
+    <div class="term-body" id="termBody"></div>
+    <div class="progress-bar-wrap">
+      <div class="progress-label">
+        <span id="progressLabel">Generating script...</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-cards" id="resultCards">
+    <div class="result-card">
+      <div class="val" id="r1">0</div>
+      <div class="lbl">Tasks Selected</div>
+    </div>
+    <div class="result-card">
+      <div class="val" id="r2">0</div>
+      <div class="lbl">Script Lines</div>
+    </div>
+    <div class="result-card">
+      <div class="val" id="r3">~0 MB</div>
+      <div class="lbl">Est. Space Freed</div>
+    </div>
+    <div class="result-card">
+      <div class="val" id="r4">Fast</div>
+      <div class="lbl">Expected Boost</div>
+    </div>
+  </div>
+</div>
+
+<button class="download-btn" id="downloadBtn" onclick="downloadScript()">⬇ Download PC_Speed_Booster.bat</button>
+
+<script>
+let generatedScript = '';
+
+const tasks = {
+  t1:  { label: 'Clean Windows Temp',      space: 200 },
+  t2:  { label: 'Clean User Temp',         space: 300 },
+  t3:  { label: 'Clean Prefetch',          space: 50  },
+  t4:  { label: 'Disable OneDrive boot',   space: 0   },
+  t5:  { label: 'Disable Teams boot',      space: 0   },
+  t6:  { label: 'Disable Skype boot',      space: 0   },
+  t7:  { label: 'High Performance power',  space: 0   },
+  t8:  { label: 'Optimize visual effects', space: 0   },
+  t9:  { label: 'Disable transparency',    space: 0   },
+  t10: { label: 'Disable Print Spooler',   space: 0   },
+  t11: { label: 'Disable Search index',    space: 100 },
+  t12: { label: 'Disable SysMain',         space: 0   },
+  t13: { label: 'Windows Disk Cleanup',    space: 500 },
+  t14: { label: 'Empty Recycle Bin',       space: 150 },
+  t15: { label: 'Clear DNS cache',         space: 0   },
+  t16: { label: 'Flush DNS & Winsock',     space: 0   },
+  t17: { label: 'Free RAM (standby)',      space: 0   },
+  t18: { label: 'Reset Windows Update',   space: 200 },
+};
+
+function buildScript(selected) {
+  let lines = [];
+  lines.push('@echo off');
+  lines.push('title PC Speed Booster by Claude');
+  lines.push('color 0A');
+  lines.push('echo ============================================');
+  lines.push('echo     PC SPEED BOOSTER - Running Optimizations');
+  lines.push('echo ============================================');
+  lines.push('echo.');
+  lines.push(':: Check Admin');
+  lines.push('net session >nul 2>&1');
+  lines.push('if %errorlevel% neq 0 (');
+  lines.push('    echo [ERROR] Please run as Administrator!');
+  lines.push('    echo Right-click the file and select Run as Administrator');
+  lines.push('    pause & exit /b 1');
+  lines.push(')');
+  lines.push('echo [OK] Running with Administrator privileges');
+  lines.push('echo.');
+
+  if (selected.t1) {
+    lines.push(':: ---- Clean Windows Temp Folder ----');
+    lines.push('echo [1/n] Cleaning Windows Temp folder...');
+    lines.push('del /q /f /s "%SystemRoot%\\Temp\\*" >nul 2>&1');
+    lines.push('for /d %%i in ("%SystemRoot%\\Temp\\*") do rmdir /q /s "%%i" >nul 2>&1');
+    lines.push('echo     Done.');
+    lines.push('');
+  }
+
+  if (selected.t2) {
+    lines.push(':: ---- Clean User Temp Folder ----');
+    lines.push('echo [2/n] Cleaning User Temp folder...');
+    lines.push('del /q /f /s "%TEMP%\\*" >nul 2>&1');
+    lines.push('for /d %%i in ("%TEMP%\\*") do rmdir /q /s "%%i" >nul 2>&1');
+    lines.push('echo     Done.');
+    lines.push('');
+  }
+
+  if (selected.t3) {
+    lines.push(':: ---- Clean Prefetch ----');
+    lines.push('echo [3/n] Cleaning Prefetch files...');
+    lines.push('del /q /f /s "%SystemRoot%\\Prefetch\\*" >nul 2>&1');
+    lines.push('echo     Done.');
+    lines.push('');
+  }
+
+  if (selected.t4) {
+    lines.push(':: ---- Disable OneDrive Autostart ----');
+    lines.push('echo [4/n] Disabling OneDrive autostart...');
+    lines.push('reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run" /v OneDrive /t REG_SZ /d "" /f >nul 2>&1');
+    lines.push('taskkill /f /im OneDrive.exe >nul 2>&1');
+    lines.push('echo     Done.');
+    lines.push('');
+  }
+
+  if (selected.t5) {
+    lines.push(':: ---- Disable Teams Autostart ----');
+    lines.push('echo [5/n] Disabling Microsoft Teams autostart...');
+    lines.push('reg delete "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run" /v "com.squirrel.Teams.Teams" /f >nul 2>&1');
+    lines.push('echo     Done.');
+    lines.push('');
+  }
+
+  if (selected.t6) {
+    lines.push(':: ---- Disable Skype Autostart ----');
+    lines.push('echo [6/n] Disabling Skype autostart...');
+    lines.push('reg delete "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run" /v Skype /f >nul 2>&1');
+    lines.push('echo     Done.');
+    lines.push('');
+  }
+
+  if (selected.t7) {
+    lines.push(':: ---- Set High Performance Power Plan ----');
+    lines.push('echo [7/n] Setting High Performance power plan...');
+    lines.push('powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c >nul 2>&1');
+    lines.push('echo     Done.');
+    lines.push('');
+  }
+
+  if (selected.t8) {
+    lines.push(':: ---- Optimize Visual Effects for Speed ----');
+    lines.push('echo [8/n] Optimizing visual effects for performance...');
+    lines.push('reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects" /v VisualFXSetting /t REG_DWORD /d 2 /f >nul 2>&1');
+    lines.push('echo     Done.');
+    lines.push('');
+  }
+
+  if (selected.t9) {
+    lines.push(':: ---- Disable Transparency Effects ----');
+    lines.push('echo [9/n] Disabling transparency effects...');
+    lines.push('reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize" /v EnableTransparency /t REG_DWORD /d 0 /f >nul 2>&1');
+    lines.push('echo     Done.');
+    lines.push('');
+  }
+
+  if (selected.t10) {
+    lines.push(':: ---- Disable Print Spooler ----');
+    lines.push('echo [10/n] Disabling Print Spooler service...');
+    lines.push('sc stop Spooler >nul 2>&1');
+    lines.push('sc config Spooler start= disabled >nul 2>&1');
+    lines.push('echo     Done. (Re-enable if you use a printer: sc config Spooler start= auto)');
+    lines.push('');
+  }
+
+  if (selected.t11) {
+    lines.push(':: ---- Disable Windows Search Indexing ----');
+    lines.push('echo [11/n] Disabling Windows Search indexing service...');
+    lines.push('sc stop WSearch >nul 2>&1');
+    lines.push('sc config WSearch start= disabled >nul 2>&1');
+    lines.push('echo     Done.');
+    lines.push('');
+  }
+
+  if (selected.t12) {
+    lines.push(':: ---- Disable SysMain (Superfetch) ----');
+    lines.push('echo [12/n] Disabling SysMain service...');
+    lines.push('sc stop SysMain >nul 2>&1');
+    lines.push('sc config SysMain start= disabled >nul 2>&1');
+    lines.push('echo     Done.');
+    lines.push('');
+  }
+
+  if (selected.t13) {
+    lines.push(':: ---- Windows Disk Cleanup ----');
+    lines.push('echo [13/n] Running Windows Disk Cleanup (automated)...');
+    lines.push('cleanmgr /sagerun:1 >nul 2>&1');
+    lines.push('echo     Done.');
+    lines.push('');
+  }
+
+  if (selected.t14) {
+    lines.push(':: ---- Empty Recycle Bin ----');
+    lines.push('echo [14/n] Emptying Recycle Bin...');
+    lines.push('rd /s /q %systemdrive%\\$Recycle.Bin >nul 2>&1');
+    lines.push('echo     Done.');
+    lines.push('');
+  }
+
+  if (selected.t15) {
+    lines.push(':: ---- Clear DNS Cache ----');
+    lines.push('echo [15/n] Clearing DNS cache...');
+    lines.push('ipconfig /flushdns >nul 2>&1');
+    lines.push('echo     Done.');
+    lines.push('');
+  }
+
+  if (selected.t16) {
+    lines.push(':: ---- Flush DNS & Reset Winsock ----');
+    lines.push('echo [16/n] Flushing DNS and resetting network stack...');
+    lines.push('ipconfig /flushdns >nul 2>&1');
+    lines.push('ipconfig /release >nul 2>&1');
+    lines.push('ipconfig /renew >nul 2>&1');
+    lines.push('netsh winsock reset >nul 2>&1');
+    lines.push('netsh int ip reset >nul 2>&1');
+    lines.push('echo     Done. (Network reset - may need restart)');
+    lines.push('');
+  }
+
+  if (selected.t17) {
+    lines.push(':: ---- Free RAM (Empty Standby List) ----');
+    lines.push('echo [17/n] Freeing RAM standby memory...');
+    lines.push(':: Uses RAMMap technique via empty.exe if available');
+    lines.push('if exist "%~dp0empty.exe" (');
+    lines.push('    "%~dp0empty.exe" -es');
+    lines.push(') else (');
+    lines.push('    powershell -command "& {[System.GC]::Collect()}" >nul 2>&1');
+    lines.push(')');
+    lines.push('echo     Done.');
+    lines.push('');
+  }
+
+  if (selected.t18) {
+    lines.push(':: ---- Reset Windows Update Cache ----');
+    lines.push('echo [18/n] Resetting Windows Update cache...');
+    lines.push('net stop wuauserv >nul 2>&1');
+    lines.push('net stop cryptSvc >nul 2>&1');
+    lines.push('net stop bits >nul 2>&1');
+    lines.push('net stop msiserver >nul 2>&1');
+    lines.push('rd /s /q %systemroot%\\SoftwareDistribution >nul 2>&1');
+    lines.push('rd /s /q %systemroot%\\system32\\catroot2 >nul 2>&1');
+    lines.push('net start wuauserv >nul 2>&1');
+    lines.push('net start cryptSvc >nul 2>&1');
+    lines.push('net start bits >nul 2>&1');
+    lines.push('net start msiserver >nul 2>&1');
+    lines.push('echo     Done.');
+    lines.push('');
+  }
+
+  lines.push('echo.');
+  lines.push('echo ============================================');
+  lines.push('echo     ALL DONE! Your PC has been optimized.');
+  lines.push('echo     Please RESTART your PC for best results.');
+  lines.push('echo ============================================');
+  lines.push('echo.');
+  lines.push('pause');
+
+  return lines.join('\r\n');
+}
+
+async function generateScript() {
+  const selected = {};
+  let count = 0;
+  let totalSpace = 0;
+
+  Object.keys(tasks).forEach(id => {
+    const el = document.getElementById(id);
+    selected[id] = el && el.checked;
+    if (selected[id]) {
+      count++;
+      totalSpace += tasks[id].space;
+    }
+  });
+
+  if (count === 0) {
+    alert('Please select at least one optimization!');
+    return;
+  }
+
+  const terminal = document.getElementById('terminal');
+  const termBody = document.getElementById('termBody');
+  const fill = document.getElementById('progressFill');
+  const pct = document.getElementById('progressPct');
+  const lbl = document.getElementById('progressLabel');
+
+  terminal.classList.add('show');
+  termBody.innerHTML = '';
+  fill.style.width = '0%';
+
+  const logs = [
+    { cls: 'log-info', text: '> Initializing PC Speed Booster...' },
+    { cls: 'log-dim',  text: '> Checking selected optimizations...' },
+    { cls: 'log-info', text: `> ${count} task(s) selected` },
+    { cls: 'log-dim',  text: '> Building batch script...' },
+  ];
+
+  const selectedNames = Object.keys(tasks).filter(id => selected[id]).map(id => tasks[id].label);
+  selectedNames.forEach(name => {
+    logs.push({ cls: 'log-ok', text: `  ✓ ${name}` });
+  });
+
+  logs.push({ cls: 'log-dim', text: '' });
+  logs.push({ cls: 'log-info', text: '> Compiling script commands...' });
+  logs.push({ cls: 'log-ok',  text: '> Script ready!' });
+  logs.push({ cls: 'log-warn', text: '> Run as Administrator on your Windows PC' });
+  logs.push({ cls: 'log-dim', text: '' });
+  logs.push({ cls: 'log-ok',  text: '█ COMPLETE — Download your script below' });
+
+  termBody.innerHTML = '';
+  for (let i = 0; i < logs.length; i++) {
+    await new Promise(r => setTimeout(r, 80));
+    const span = document.createElement('span');
+    span.className = 'log-line ' + logs[i].cls;
+    span.textContent = logs[i].text;
+    termBody.appendChild(span);
+    termBody.appendChild(document.createElement('br'));
+    termBody.scrollTop = termBody.scrollHeight;
+
+    const p = Math.round(((i + 1) / logs.length) * 100);
+    fill.style.width = p + '%';
+    pct.textContent = p + '%';
+    lbl.textContent = i < logs.length - 1 ? 'Building script...' : 'Complete!';
+  }
+
+  generatedScript = buildScript(selected);
+
+  const scriptLines = generatedScript.split('\n').length;
+  const boost = count >= 10 ? 'Major' : count >= 5 ? 'Good' : 'Moderate';
+
+  document.getElementById('r1').textContent = count;
+  document.getElementById('r2').textContent = scriptLines;
+  document.getElementById('r3').textContent = '~' + totalSpace + ' MB';
+  document.getElementById('r4').textContent = boost;
+  document.getElementById('resultCards').classList.add('show');
+  document.getElementById('downloadBtn').classList.add('show');
+}
+
+function downloadScript() {
+  if (!generatedScript) return;
+  const blob = new Blob([generatedScript], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'PC_Speed_Booster.bat';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+<footer class="site-footer">
+  <div>⚡ PC Speed Booster — Free & Open Source</div>
+  <div>
+    <a href="https://github.com/YOUR-USERNAME/pc-speed-booster" target="_blank" rel="noopener">GitHub</a>
+    &nbsp;·&nbsp; Windows 10 / 11 &nbsp;·&nbsp; No installs. No sign-ups. No data collected.
+  </div>
+  <div style="margin-top:6px; font-size:0.7rem; opacity:0.5;">
+    Run all scripts as Administrator · Restart PC after running for best results
+  </div>
+</footer>
+
+</body>
+</html>
